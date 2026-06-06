@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+# broker creds / db — never commit
+data/settings.db
+data/settings.db-journal
+*.pkl
+# build & deps
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
