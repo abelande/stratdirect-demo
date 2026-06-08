@@ -13,3 +13,14 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# node / build caches
+node_modules/
+frontend/node_modules/
+frontend/.vite/
+frontend/dist/
+dist/
+__pycache__/
+*.pyc
+.env
+data/settings.db*
