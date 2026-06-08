@@ -140,6 +140,13 @@ function AppInner() {
         style={{ zIndex: 0 }}
       />
 
+      {/* DEMO MODE banner (public build) */}
+      <div style={{ position: 'fixed', top: 8, right: 14, zIndex: 2000, background: '#161616',
+        color: '#7ce0c0', border: '1px solid rgba(124,224,192,.3)', borderRadius: 4,
+        padding: '5px 11px', fontSize: 12, fontWeight: 600, fontFamily: 'ui-monospace, monospace' }}>
+        ⚠ DEMO — paper broker only · synthetic data
+      </div>
+
       <ToastContainer toasts={toasts} onClose={removeToast} />
       <Sidebar />
       <Header />

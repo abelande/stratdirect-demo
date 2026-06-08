@@ -7,7 +7,6 @@ data/settings.db-journal
 *.pkl
 # build & deps
 node_modules/
-frontend/dist/
 __pycache__/
 *.pyc
 .venv/
@@ -18,8 +17,6 @@ venv/
 node_modules/
 frontend/node_modules/
 frontend/.vite/
-frontend/dist/
-dist/
 __pycache__/
 *.pyc
 .env

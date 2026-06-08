@@ -145,3 +145,23 @@ app.include_router(ws_router)
 @app.get("/health")
 async def health():
     return {"status": "ok"}
+
+
+# Demo: serve the built React frontend (SPA). API/ws routes above take precedence;
+# this catch-all serves built assets, falling back to index.html for client routes.
+import os as _os
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+_dist = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "frontend", "dist")
+if _os.path.isdir(_dist):
+    _assets = _os.path.join(_dist, "assets")
+    if _os.path.isdir(_assets):
+        app.mount("/assets", StaticFiles(directory=_assets), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def _serve_spa(full_path: str):
+        candidate = _os.path.join(_dist, full_path)
+        if full_path and _os.path.isfile(candidate):
+            return FileResponse(candidate)
+        return FileResponse(_os.path.join(_dist, "index.html"))
