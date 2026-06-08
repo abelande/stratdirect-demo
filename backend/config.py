@@ -7,9 +7,9 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # Paths (relative to monorepo root: quantlab-terminal lives inside myquantlab)
-    myquantlab_path: Path = Path(__file__).resolve().parent.parent.parent
-    myquantlab_data_path: Path = Path(__file__).resolve().parent.parent.parent / "data"
-    myquantlab_deploy_path: Path = Path(__file__).resolve().parent.parent.parent / "deployment"
+    myquantlab_path: Path = Path(__file__).resolve().parent.parent / "vendor" / "myquantlab"  # demo: vendored cv+features
+    myquantlab_data_path: Path = Path(__file__).resolve().parent.parent / "data"
+    myquantlab_deploy_path: Path = Path(__file__).resolve().parent.parent / "deployment"
 
     # Local data directory (checkpoints, outputs, settings)
     data_dir: Path = Path(__file__).resolve().parent.parent / "data"

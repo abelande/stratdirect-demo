@@ -12,8 +12,7 @@ from backend.core.strategy_interface import StrategyInterface
 from backend.connectors.broker_interface import BrokerInterface
 from backend.connectors.paper_broker import PaperBrokerService
 from backend.connectors.tradingview_paper_connector import TradingViewPaperConnector
-from backend.connectors.robinhood_broker import RobinhoodBrokerService
-from backend.connectors.projectx_connector import ProjectXConnector
+# Demo: live broker connectors (Robinhood, ProjectX) removed — paper-only build.
 from backend.services.data_service import DataService
 from backend.services.feature_service import FeatureService
 from backend.services.risk_guardian import RiskGuardian
@@ -65,27 +64,14 @@ class ExecutionService:
         broker_type: str = "robinhood",
     ) -> dict:
         """Connect to paper, TradingView paper, Robinhood, or ProjectX broker."""
-        self._paper_mode = paper_mode
-        self._broker_type = broker_type if not paper_mode else "paper"
-
-        if paper_mode and broker_type == "tradingview":
-            self._broker_type = "tradingview"
+        # Demo: live brokers disabled — always paper. broker_type only selects
+        # between the in-memory paper broker and the TradingView paper connector.
+        self._paper_mode = True
+        self._broker_type = "tradingview" if broker_type == "tradingview" else "paper"
+        if self._broker_type == "tradingview":
             self._broker = TradingViewPaperConnector()
-        elif paper_mode:
-            self._broker = PaperBrokerService()
-        elif broker_type == "projectx":
-            self._broker = ProjectXConnector(
-                api_url=credentials.get("api_url", "https://api.topstepx.com")
-            )
-            # Initialize risk guardian and order manager for ProjectX
-            risk_config = credentials.get("risk_config", {})
-            self._risk_guardian = RiskGuardian(risk_config)
-            self._order_manager = OrderManager(self._risk_guardian, self.event_bus)
-            self._position_tracker = PositionTracker(
-                self._risk_guardian, self.event_bus
-            )
         else:
-            self._broker = RobinhoodBrokerService()
+            self._broker = PaperBrokerService()
 
         result = await self._broker.connect(credentials)
 
